@@ -220,7 +220,7 @@ public class GestioReservesHotel {
             if (reservas.get(codigoReserva) == tipoHabitacion) {
                 encontrada = true;
                 double precioConIva = precioTotalPorReserva.get(codigoReserva);
-                System.out.println("Reserva": " + codigoReserva + " - Preu: " + String.format("%.2f", precioConIva) + "€");
+                System.out.println("Reserva" " + codigoReserva + " - Preu: " + String.format("%.2f", precioConIva) + "€");
             }
         }
         if (!encontrada) {
