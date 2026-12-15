@@ -10,7 +10,7 @@ import java.util.ArrayList;
  * Esquelet inicial. Implementa TOTA la lògica dins d'aquesta classe
  * (o en altres classes del mateix paquet, sempre que aquesta sigui la
  * classe principal amb el mètode main).
- *
+ *    
  * IMPORTANT: no canvies el nom del paquet, el nom del fitxer ni el nom
  * de la classe: les proves automàtiques ho requereixen.
  */
@@ -20,7 +20,7 @@ public class GestioReservesHotel {
     static double preciosHabitacion[]  = {50, 100, 150};
 
     // Nombres de los tipos de habitación
-    static String nombresHabitacion[] = {"Estándar", "Suite", "Deluxe"};
+    static String nombresHabitacion[] = {"Estàndard", "Suite", "Deluxe"};
 
     // Disponibilidad inicial: Estándar 30, Suite 20, Deluxe 10
     static int habitacionesDisponibles[] = {30, 20, 10};
@@ -32,7 +32,7 @@ public class GestioReservesHotel {
     static double preciosServicio[] = {10, 15, 20, 25};
 
     // Nombres de los servicios
-    static String nombresServicio[]  = {"Desayuno", "Gimnasio", "Spa", "Piscina"};
+    static String nombresServicio[]  = {"Esmorzar", "Gimnàs", "Spa", "Piscina"};
 
     // Mapa de reservas: código de reserva con tipo de habitación
     static HashMap<Integer, Integer> reservas = new HashMap<>();
@@ -53,19 +53,19 @@ public class GestioReservesHotel {
             opcionElegida = entradaUsuario.nextInt();
             gestionarOpcion(opcionElegida);
         }
-        System.out.println("¡Adiós!");
+        System.out.println("Adéu!");
         System.exit(0);
     }
 
     // Muestra el menú principal con las 6 opciones
     static void mostrarMenu() {
-        System.out.println("1. Reservar una habitación");
-        System.out.println("2. Liberar una habitación");
-        System.out.println("3. Consultar disponibilidad");
-        System.out.println("4. Consultar datos de una reserva");
-        System.out.println("5. Consultar reservas por tipo");
-        System.out.println("6. Salir");
-        System.out.print("Elige opción: ");
+        System.out.println("1. Reservar una habitació");
+        System.out.println("2. Liberar una habitació");
+        System.out.println("3. Consultar disponibilitat");
+        System.out.println("4. Consultar dades d'una reserva");
+        System.out.println("5. Consultar reserves per tipus");
+        System.out.println("6. Sortir");
+        System.out.print("Tria opció: ");
     }
 
     // Dirige la opción elegida al método correspondiente
@@ -96,28 +96,28 @@ public class GestioReservesHotel {
 
     // Crea una nueva reserva: elige tipo, servicios, calcula precio y genera código
     static void reservarHabitacion() {
-        System.out.println("Tipo de habitación:");
+        System.out.println("Tipus d'habitació:");
         //use el bulce for porque sé exactamente cuantas iteraciones seran.
         for (int i = 0; i < 3; i++) {
             System.out.println((i + 1) + ". " + nombresHabitacion[i]
-                + " - " + preciosHabitacion[i] + "€ (" + habitacionesDisponibles[i] + " libres)");
+                + " - " + preciosHabitacion[i] + "€ (" + habitacionesDisponibles[i] + " lliures)");
         }
         int tipoHabitacion = entradaUsuario.nextInt() - 1; //asi lo entiende el indice del bucle que empieza en 0,1,2...
 
         // Comprobar si hay disponibilidad
         if (habitacionesDisponibles[tipoHabitacion] <= 0) {
-            System.out.println("No quedan habitaciones disponibles.");
+            System.out.println("No queden habitacions disponibles");
             return;
         }
 
         // Elegir servicios adicionales
         double precioSinIva = preciosHabitacion[tipoHabitacion];
         ArrayList<Integer> serviciosElegidos = new ArrayList<>();
-        System.out.println("Servicios adicionales:");
+        System.out.println("Serveis addicionals:");
         for (int i = 0; i < 4; i++) {
             System.out.println((i + 1) + ". " + nombresServicio[i] + " - " + preciosServicio[i] + "€");
         }
-        System.out.println("0. Finalizar");
+        System.out.println("0. Finalitzar");
 
         int servicioElegido = 1;
         //use el bulce while porque la cantidad de iteraciones no son cuantificables
@@ -145,8 +145,8 @@ public class GestioReservesHotel {
         habitacionesDisponibles[tipoHabitacion]--;
         //  Mostar los detalles de la reserva
         System.out.println("Reserva creada.");
-        System.out.println("Código de reserva: " + codigoReserva);
-        System.out.println("Precio total: " + String.format("%.2f", precioConIva) + "€");
+        System.out.println("Codi de reserva: " + codigoReserva);
+        System.out.println("Preu total: " + String.format("%.2f", precioConIva) + "€");
     }
 
     // Añado el IVA (21%) al precio
@@ -167,10 +167,10 @@ public class GestioReservesHotel {
 
     // Libera una habitación: recibe el código y devuelve la disponibilidad
     static void liberarHabitacion() {
-        System.out.print("Código de reserva: ");
+        System.out.print("Codi de reserva: ");
         int codigoReserva = entradaUsuario.nextInt();
         if (!reservas.containsKey(codigoReserva)) {
-            System.out.println("Código de reserva no encontrado.");
+            System.out.println("Codi de reserva no trobat.");
             return;
         }
         int tipoHabitacion = reservas.get(codigoReserva);
@@ -178,33 +178,33 @@ public class GestioReservesHotel {
         reservas.remove(codigoReserva);
         serviciosPorReserva.remove(codigoReserva);
         precioTotalPorReserva.remove(codigoReserva);
-        System.out.println("Habitación liberada.");
+        System.out.println("Habitació alliberada.");
     }
 
     // Muestro cuántas habitaciones hay libres  y ocupadas de cada tipo de
     static void consultarDisponibilidad() {
         for (int i = 0; i < 3; i++) {
             int ocupadas = capacidadTotal[i] - habitacionesDisponibles[i];
-            System.out.println(nombresHabitacion[i] + ": " + habitacionesDisponibles[i] + " libres, " + ocupadas + " ocupadas");
+            System.out.println(nombresHabitacion[i] + ": " + habitacionesDisponibles[i] + " lliures, " + ocupadas + " ocupades");
         }
     }
 
     // Muestro los detalles de una reserva por su código..
     static void obtenerReserva() {
-        System.out.print("Código de reserva: ");
+        System.out.print("Codi de reserva: ");
         int codigoReserva = entradaUsuario.nextInt();
         if (!reservas.containsKey(codigoReserva)) {
-            System.out.println("Código de reserva no encontrado.");
+            System.out.println("Codi de reserva no trobat.");
             return;
         }
         int tipoHabitacion = reservas.get(codigoReserva);
         ArrayList<Integer> serviciosElegidos = serviciosPorReserva.get(codigoReserva);
         double precioConIva = precioTotalPorReserva.get(codigoReserva);
         //mostrar de forma agadable los detalles al cliente 
-        System.out.println("Código de reserva: " + codigoReserva);
-        System.out.println("Tipo: " + nombresHabitacion[tipoHabitacion]);
-        System.out.println("Precio total: " + String.format("%.2f", precioConIva) + "€");
-        System.out.println("servicios:");
+        System.out.println("Codi de reserva: " + codigoReserva);
+        System.out.println("Tipus: " + nombresHabitacion[tipoHabitacion]);
+        System.out.println("Preu total: " + String.format("%.2f", precioConIva) + "€");
+        System.out.println("serveis:");
         //Un for-eacho es lo mas adecuado para estaa consulta.
         for (int indiceServicio : serviciosElegidos) {
             System.out.println(" + " + nombresServicio[indiceServicio]);//Para mostarar los datos de forma agadable.
@@ -213,18 +213,18 @@ public class GestioReservesHotel {
 
     // Muestro todas las reservas de un tipo de habitación
     static void obtenerReservasPorTipo() {
-        System.out.print("Tipo (1 / 2 / 3): ");
+        System.out.print("Tipus (1 / 2 / 3): ");
         int tipoHabitacion = entradaUsuario.nextInt() - 1;
         boolean encontrada = false;
         for (int codigoReserva : reservas.keySet()) {
             if (reservas.get(codigoReserva) == tipoHabitacion) {
                 encontrada = true;
                 double precioConIva = precioTotalPorReserva.get(codigoReserva);
-                System.out.println("Codigo: " + codigoReserva + " - Precio: " + String.format("%.2f", precioConIva) + "€");
+                System.out.println("Codi: " + codigoReserva + " - Preu: " + String.format("%.2f", precioConIva) + "€");
             }
         }
         if (!encontrada) {
-            System.out.println("No hay reservas de ese tipo.");
+            System.out.println("No hi ha reserves d'aquest tipus.");
         }
     }
-}
+}   
