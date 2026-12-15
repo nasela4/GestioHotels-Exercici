@@ -227,6 +227,5 @@ public class GestioReservesHotel {
         if (!encontrada) {
             System.out.println("No hi ha reserves d'aquest tipus.");
         }
-    }   
     }
 }   
