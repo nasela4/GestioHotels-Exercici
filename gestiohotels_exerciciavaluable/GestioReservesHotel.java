@@ -211,20 +211,22 @@ public class GestioReservesHotel {
         }
     }
 
-    // Muestro todas las reservas de un tipo de habitación
+        // Muestro todas las reservas de un tipo de habitación
     static void obtenerReservasPorTipo() {
         System.out.print("Tipus (1 / 2 / 3): ");
         int tipoHabitacion = entradaUsuario.nextInt() - 1;
+        System.out.println("Reserves de tipus " + nombresHabitacion[tipoHabitacion] + ":");
         boolean encontrada = false;
         for (int codigoReserva : reservas.keySet()) {
             if (reservas.get(codigoReserva) == tipoHabitacion) {
                 encontrada = true;
                 double precioConIva = precioTotalPorReserva.get(codigoReserva);
-              System.out.println("Reserva " + codigoReserva + " - Preu: " + String.format("%.2f", precioConIva) + "€");   
+                System.out.println("Reserva " + codigoReserva + " - Preu: " + String.format("%.2f", precioConIva) + "€");
             }
         }
         if (!encontrada) {
             System.out.println("No hi ha reserves d'aquest tipus.");
         }
+    }   
     }
 }   
